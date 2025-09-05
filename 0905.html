@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>감성 AI 상담</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(120deg, #f6d365, #fda085);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    header {
+      padding: 20px;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    .chat-box {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 500px;
+      height: 60vh;
+      padding: 20px;
+      overflow-y: auto;
+      margin-bottom: 20px;
+    }
+    .message {
+      padding: 10px 15px;
+      margin: 10px 0;
+      border-radius: 10px;
+      max-width: 80%;
+      word-break: break-word;
+    }
+    .user {
+      background: #fda085;
+      align-self: flex-end;
+      text-align: right;
+    }
+    .bot {
+      background: #f6d365;
+      align-self: flex-start;
+    }
+    .input-area {
+      display: flex;
+      width: 90%;
+      max-width: 500px;
+      margin-bottom: 40px;
+    }
+    .input-area input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 10px 0 0 10px;
+      outline: none;
+    }
+    .input-area button {
+      padding: 10px;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 0 10px 10px 0;
+      cursor: pointer;
+    }
+    footer {
+      font-size: 0.8rem;
+      padding: 10px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <header>감성 AI 상담</header>
+  <div class="chat-box" id="chatBox">
+    <div class="message bot">안녕하세요! 고민을 말씀해 주세요 😊</div>
+  </div>
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="여기에 메시지를 입력하세요">
+    <button onclick="sendMessage()">전송</button>
+  </div>
+  <footer>ⓒ 2025 감성 AI 상담 MVP</footer>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const chatBox = document.getElementById('chatBox');
+      const userText = input.value.trim();
+      if (!userText) return;
+      
+      // 유저 메시지
+      const userMsg = document.createElement('div');
+      userMsg.classList.add('message', 'user');
+      userMsg.textContent = userText;
+      chatBox.appendChild(userMsg);
+
+      // 간단한 더미 AI 답변
+      const botMsg = document.createElement('div');
+      botMsg.classList.add('message', 'bot');
+      botMsg.textContent = "음... " + userText + "에 대해서는 조금 더 생각해볼까요?";
+      chatBox.appendChild(botMsg);
+
+      // 스크롤 맨 아래로
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
